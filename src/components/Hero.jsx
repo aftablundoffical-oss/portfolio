@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, FileDown, Eye } from 'lucide-react';
-import HeroGlobe3D from './HeroGlobe3D';
 
 export default function Hero() {
   const roles = ["Software Engineering Student", "Java Developer", "Full Stack Developer", "AI / ML Enthusiast", "Problem Solver"];
@@ -131,9 +130,41 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right Column: 3D Globe Render */}
+        {/* Right Column: Profile Photo with Cyber Frame */}
         <div className="lg:col-span-5 flex items-center justify-center relative w-full mt-8 lg:mt-0">
-          <HeroGlobe3D />
+          
+          {/* Ambient Glow Behind Photo */}
+          <div className="absolute inset-0 m-auto w-64 h-64 rounded-full bg-cyber-cyan/10 blur-[60px] pointer-events-none" />
+          <div className="absolute inset-0 m-auto w-80 h-80 rounded-full bg-cyber-purple/10 blur-[90px] pointer-events-none" />
+
+          {/* Profile Photo Container */}
+          <div className="relative group">
+            
+            {/* Outer Animated Ring */}
+            <div className="absolute -inset-4 rounded-full border border-cyber-cyan/20 animate-[spin_12s_linear_infinite] pointer-events-none" />
+            <div className="absolute -inset-8 rounded-full border border-cyber-purple/10 animate-[spin_20s_linear_infinite_reverse] pointer-events-none" />
+            
+            {/* Gradient Border Frame */}
+            <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full p-[3px] bg-gradient-to-br from-cyber-cyan via-cyber-purple to-cyber-cyan shadow-[0_0_40px_rgba(0,240,255,0.15),0_0_80px_rgba(123,47,247,0.1)] group-hover:shadow-[0_0_60px_rgba(0,240,255,0.25),0_0_100px_rgba(123,47,247,0.15)] transition-shadow duration-500">
+              <div className="w-full h-full rounded-full overflow-hidden bg-[#0a0a0f]">
+                <img 
+                  src="/profile-photo.jpg" 
+                  alt="Aftab Ali - Software Engineer"
+                  className="w-full h-full object-cover object-top rounded-full grayscale-[10%] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+                />
+              </div>
+            </div>
+
+            {/* Floating Corner Accents */}
+            <div className="absolute top-0 right-4 w-3 h-3 border-t-2 border-r-2 border-cyber-cyan/40 pointer-events-none" />
+            <div className="absolute bottom-0 left-4 w-3 h-3 border-b-2 border-l-2 border-cyber-purple/40 pointer-events-none" />
+
+            {/* Status Badge */}
+            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-2 text-[9px] font-mono text-cyan-400/60 uppercase tracking-widest pointer-events-none select-none border border-cyan-400/10 px-3 py-1.5 backdrop-blur-sm rounded-full bg-black/40">
+              <span className="w-1.5 h-1.5 rounded-full bg-cyber-cyan animate-ping" />
+              Available for Hire
+            </div>
+          </div>
         </div>
       </div>
 
